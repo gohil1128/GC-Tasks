@@ -16,6 +16,10 @@ const PUBLIC_EXACT = new Set([
   // The nightly email scan: called by Vercel Cron, guarded by CRON_SECRET in
   // the route itself (fails closed when it is not set).
   "/api/cron/scan-email",
+  // God's Chai Hub. It has no session here: a signed, one-minute pass is the
+  // credential, and both refuse everything when HUB_PUBLIC_KEY is not set.
+  "/api/hub/signin",
+  "/api/hub/summary",
 ]);
 const PUBLIC_PREFIXES = ["/api/auth/"];
 

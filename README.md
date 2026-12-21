@@ -111,6 +111,18 @@ If an email looks like phishing, or Gmail couldn't confirm who sent it, the task
 
 The schedule is in `vercel.json`. It calls `/api/cron/scan-email` at 05:00, 06:00 and 07:00 UTC. The endpoint works out which call is midnight in Winnipeg and scans once. Since November 2026 Manitoba stays on UTC-5 all year, so that is the 05:00 call. The app pins this rule itself instead of relying on the server's time-zone data, which may be older. If that scan ran out of time, the 1 a.m. call carries on with what is left. Each Vercel cron runs once a day, so this works on the Hobby plan. To use a different model, set `MAIL_MODEL`. It defaults to `claude-opus-5-5`.
 
+## God's Chai Hub
+
+[God's Chai Hub](https://github.com/gohil1128/GodsChai) shows this app's numbers beside the others and opens it already
+signed in. To connect it, set `HUB_PUBLIC_KEY` to the key shown in the hub under Settings, Apps. The key is not a secret:
+it can check that a pass came from the hub, not make one. Without it both endpoints refuse everything.
+
+- `POST /api/hub/signin` takes a signed, one-minute pass and starts an ordinary session for the active account with that email.
+  It never creates an account.
+- `GET /api/hub/summary` returns that person's open, due and unclaimed tasks, never one the board would hide from them.
+
+The code is in `src/modules/hub`.
+
 ## Locked out?
 
 If nobody can sign in, so nobody can reset a password from the Team page, use the recovery key:
