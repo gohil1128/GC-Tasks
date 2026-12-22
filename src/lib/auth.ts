@@ -13,6 +13,8 @@ import {
   reserveLoginAttempt,
 } from "@/modules/auth/rate-limit";
 import { userForTicket } from "@/modules/auth/signin-ticket";
+import { hubAccount } from "@/modules/hub/account";
+import { readPass } from "@/modules/hub/pass";
 
 // A bcrypt hash of a value nobody can supply, compared against when the
 // address is unknown so a miss costs the same time as a wrong password.
@@ -86,6 +88,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       credentials: { ticket: {} },
       async authorize(raw) {
         return userForTicket((raw as { ticket?: unknown } | undefined)?.ticket);
+      },
+    }),
+    // Opened from God's Chai Hub: a one-minute pass the hub signed. See src/modules/hub.
+    Credentials({
+      id: "hub",
+      credentials: { pass: {} },
+      async authorize(raw) {
+        const pass = readPass((raw as { pass?: unknown } | undefined)?.pass, "signin");
+        const user = pass && (await hubAccount(pass.email));
+        return user ? { id: user.id, email: user.email, name: user.name, sessionVersion: user.sessionVersion } : null;
       },
     }),
   ],

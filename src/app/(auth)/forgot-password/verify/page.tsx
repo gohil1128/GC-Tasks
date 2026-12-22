@@ -32,7 +32,7 @@ export default async function VerifyResetCodePage({ searchParams }: { searchPara
           <Link href="/forgot-password" className={linkClass}>
             Didn&apos;t get it? Send a new code
           </Link>
-          <Link href="/login" className={linkClass}>
+          <Link href="/login?own=1" className={linkClass}>
             Back to sign in
           </Link>
         </div>

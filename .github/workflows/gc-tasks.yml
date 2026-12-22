@@ -33,6 +33,8 @@ jobs:
       AUTH_SECRET: ci-only-secret-ci-only-secret-0123456789
       AUTH_TRUST_HOST: "true"
       BASE_URL: http://localhost:3211
+      # The live value is in .env.production. Here the app signs in by itself, with no hub.
+      HUB_URL: ""
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
