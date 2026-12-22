@@ -117,6 +117,11 @@ The schedule is in `vercel.json`. It calls `/api/cron/scan-email` at 05:00, 06:0
 signed in. To connect it, set `HUB_PUBLIC_KEY` to the key shown in the hub under Settings, Apps. The key is not a secret:
 it can check that a pass came from the hub, not make one. Without it both endpoints refuse everything.
 
+Set `HUB_URL` to the hub's address as well to make the hub the only sign-in: anyone signed out goes there and comes straight
+back. Add everyone who uses this app to the hub first. This app's own form stays at `/login?own=1` in case the hub is down.
+
+The live values of both are in `.env.production`; the same names in Vercel override them.
+
 - `POST /api/hub/signin` takes a signed, one-minute pass and starts an ordinary session for the active account with that email.
   It never creates an account.
 - `GET /api/hub/summary` returns that person's open, due and unclaimed tasks, never one the board would hide from them.

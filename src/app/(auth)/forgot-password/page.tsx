@@ -21,7 +21,7 @@ export default function ForgotPasswordPage() {
       title="Forgot your password?"
       description="Enter the email you sign in with. We'll email you a 6‑digit code to choose a new password."
       footer={
-        <Link href="/login" className={linkClass}>
+        <Link href="/login?own=1" className={linkClass}>
           Back to sign in
         </Link>
       }

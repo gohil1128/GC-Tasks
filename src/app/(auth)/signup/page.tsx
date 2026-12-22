@@ -26,7 +26,7 @@ export default async function SignupPage() {
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className={linkClass}>
+          <Link href="/login?own=1" className={linkClass}>
             Sign in
           </Link>
         </>

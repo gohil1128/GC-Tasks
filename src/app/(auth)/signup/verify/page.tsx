@@ -33,7 +33,7 @@ export default async function VerifySignupPage({ searchParams }: { searchParams:
           <Link href="/signup" className={linkClass}>
             Didn&apos;t get it? Start again
           </Link>
-          <Link href="/login" className={linkClass}>
+          <Link href="/login?own=1" className={linkClass}>
             Back to sign in
           </Link>
         </div>
